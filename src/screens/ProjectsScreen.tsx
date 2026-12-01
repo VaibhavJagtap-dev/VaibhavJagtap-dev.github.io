@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { NavScreen } from '../components/Header.js';
-import { ProjectCategory, filterProjects } from '../utils/filter.js';
-import { PROJECTS } from '../data/portfolioData.js';
+import React, { useState } from "react";
+import { NavScreen } from "../components/Header.js";
+import { ProjectCategory, filterProjects } from "../utils/filter.js";
+import { PROJECTS } from "../data/portfolioData.js";
 
 interface ProjectsScreenProps {
   onNavigate: (screen: NavScreen) => void;
@@ -12,12 +12,12 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
   onNavigate,
   onOpenResume,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
   const [openDrawers, setOpenDrawers] = useState<Record<string, boolean>>({
     unlok: false,
     systemstar: false,
     heatfleet: false,
-    'ssr-seo': false,
+    "ssr-seo": false,
   });
   const [copiedArtifact, setCopiedArtifact] = useState<string | null>(null);
 
@@ -37,11 +37,11 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
   const filteredList = filterProjects(PROJECTS, activeFilter);
 
   const filterButtons: { category: ProjectCategory; label: string }[] = [
-    { category: 'all', label: 'All Projects (4)' },
-    { category: 'web', label: 'Web Applications' },
-    { category: 'mobile', label: 'Mobile (React Native & Capacitor)' },
-    { category: 'portals', label: 'Portals & APIs' },
-    { category: 'seo', label: 'SEO & Performance' },
+    { category: "all", label: "All Projects (4)" },
+    { category: "web", label: "Web Applications" },
+    { category: "mobile", label: "Mobile (React Native & Capacitor)" },
+    { category: "portals", label: "Portals & APIs" },
+    { category: "seo", label: "SEO & Performance" },
   ];
 
   return (
@@ -57,7 +57,9 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
           <section className="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
             <div className="flex flex-col gap-space-xs max-w-3xl">
               <div className="flex items-center gap-space-xs font-label-mono text-label-mono text-primary uppercase">
-                <span className="material-symbols-outlined text-[14px]">terminal</span>
+                <span className="material-symbols-outlined text-[14px]">
+                  terminal
+                </span>
                 <span>index://systems-and-case-studies</span>
                 <span className="text-outline-variant">/</span>
                 <span className="text-on-surface-variant">live-production</span>
@@ -66,7 +68,8 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                 Production Systems &amp; Case Studies
               </h1>
               <p className="font-body-lg text-body-lg text-on-surface-variant">
-                End-to-end full-stack architectures engineered for scale, reliability, and developer velocity.
+                End-to-end full-stack architectures engineered for scale,
+                reliability, and developer velocity.
               </p>
             </div>
 
@@ -97,7 +100,10 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
 
           {/* Filter Controls & Quick Search */}
           <section className="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low border border-outline-variant/30 p-space-sm rounded-xl shadow-sm">
-            <div className="flex flex-wrap items-center gap-space-xs" id="filter-container">
+            <div
+              className="flex flex-wrap items-center gap-space-xs"
+              id="filter-container"
+            >
               {filterButtons.map((btn) => {
                 const isActive = activeFilter === btn.category;
                 return (
@@ -107,8 +113,8 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                     onClick={() => setActiveFilter(btn.category)}
                     className={`px-space-md py-1.5 rounded-lg font-label-mono text-label-mono transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-surface-container-highest text-on-surface font-semibold border border-primary/40 shadow-sm'
-                        : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                        ? "bg-surface-container-highest text-on-surface font-semibold border border-primary/40 shadow-sm"
+                        : "bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
                     }`}
                   >
                     {btn.label}
@@ -117,7 +123,9 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
               })}
             </div>
             <div className="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20">
-              <span className="material-symbols-outlined text-[16px] text-outline">tune</span>
+              <span className="material-symbols-outlined text-[16px] text-outline">
+                tune
+              </span>
               <span className="font-code-inline text-code-inline text-outline uppercase">
                 FILTER: {activeFilter} ({filteredList.length})
               </span>
@@ -169,7 +177,10 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm font-body-sm text-body-sm text-on-surface">
                             {project.highlights.map((h, i) => (
-                              <div key={i} className="flex items-center gap-space-xs">
+                              <div
+                                key={i}
+                                className="flex items-center gap-space-xs"
+                              >
                                 <span className="material-symbols-outlined text-secondary text-[16px]">
                                   {h.icon}
                                 </span>
@@ -182,10 +193,13 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                         {/* Tech Tag Pills */}
                         <div className="flex flex-wrap items-center gap-space-xs">
                           {project.tags.map((t, i) => {
-                            let colorCls = 'text-on-surface-variant';
-                            if (t.color === 'primary') colorCls = 'text-primary';
-                            if (t.color === 'secondary') colorCls = 'text-secondary';
-                            if (t.color === 'tertiary') colorCls = 'text-tertiary';
+                            let colorCls = "text-on-surface-variant";
+                            if (t.color === "primary")
+                              colorCls = "text-primary";
+                            if (t.color === "secondary")
+                              colorCls = "text-secondary";
+                            if (t.color === "tertiary")
+                              colorCls = "text-tertiary";
                             return (
                               <span
                                 key={i}
@@ -202,21 +216,13 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                       <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
                         <button
                           type="button"
-                          onClick={() => onNavigate('contact-and-inquiries')}
+                          onClick={() => onNavigate("contact-and-inquiries")}
                           className="flex items-center gap-space-xs px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-container font-label-mono text-label-mono font-semibold hover:bg-primary transition-all shadow-sm cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-                          <span>DISPATCH INQUIRY</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleDrawer(project.id)}
-                          className="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-high text-secondary font-label-mono text-label-mono hover:bg-surface-bright transition-colors ml-auto cursor-pointer"
-                        >
                           <span className="material-symbols-outlined text-[16px]">
-                            {isDrawerOpen ? 'unfold_less' : 'unfold_more'}
+                            open_in_new
                           </span>
-                          <span>{isDrawerOpen ? 'COLLAPSE CODE' : 'INSPECT ARTIFACTS'}</span>
+                          <span>DISPATCH INQUIRY</span>
                         </button>
                       </div>
                     </div>
@@ -248,7 +254,11 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                             </span>
                             <span
                               className={`font-headline-md text-headline-md font-bold ${
-                                i === 0 ? 'text-primary' : i === 1 ? 'text-secondary' : 'text-tertiary'
+                                i === 0
+                                  ? "text-primary"
+                                  : i === 1
+                                    ? "text-secondary"
+                                    : "text-tertiary"
                               }`}
                             >
                               {m.value}
@@ -268,7 +278,9 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                             {project.latencyInfo.value}
                           </span>
                         </div>
-                        <div className="text-outline truncate">{project.latencyInfo.command}</div>
+                        <div className="text-outline truncate">
+                          {project.latencyInfo.command}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -287,13 +299,21 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
                             </span>
                             <button
                               type="button"
-                              onClick={() => handleCopyCode(project.id, project.codeSnippet)}
+                              onClick={() =>
+                                handleCopyCode(project.id, project.codeSnippet)
+                              }
                               className="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-mono text-[11px] transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <span className="material-symbols-outlined text-[13px] text-primary">
-                                {copiedArtifact === project.id ? 'check' : 'content_copy'}
+                                {copiedArtifact === project.id
+                                  ? "check"
+                                  : "content_copy"}
                               </span>
-                              <span>{copiedArtifact === project.id ? 'Copied' : 'Copy'}</span>
+                              <span>
+                                {copiedArtifact === project.id
+                                  ? "Copied"
+                                  : "Copy"}
+                              </span>
                             </button>
                           </div>
                         </div>
@@ -312,21 +332,24 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
           <section className="p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-lg shadow-sm">
             <div className="flex items-center gap-space-md">
               <div className="p-space-sm rounded-xl bg-surface-container-high text-primary border border-primary/20">
-                <span className="material-symbols-outlined text-[28px]">terminal</span>
+                <span className="material-symbols-outlined text-[28px]">
+                  terminal
+                </span>
               </div>
               <div className="flex flex-col">
                 <span className="font-headline-md text-headline-md font-semibold text-on-surface">
                   Need a custom technical design document?
                 </span>
                 <span className="font-body-md text-body-md text-on-surface-variant">
-                  Review RFCs, system architectural schematics, and load test scripts.
+                  Review RFCs, system architectural schematics, and load test
+                  scripts.
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-space-sm flex-shrink-0">
               <button
                 type="button"
-                onClick={() => onNavigate('contact-and-inquiries')}
+                onClick={() => onNavigate("contact-and-inquiries")}
                 className="px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-mono text-label-mono font-semibold hover:bg-primary transition-all shadow-sm cursor-pointer"
               >
                 REQUEST SYSTEM RFCs
