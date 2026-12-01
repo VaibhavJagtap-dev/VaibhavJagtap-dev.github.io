@@ -4,32 +4,34 @@
 
 export interface TerminalOutputLine {
   id: string;
-  type: 'input' | 'output' | 'error' | 'success' | 'info';
+  type: "input" | "output" | "error" | "success" | "info";
   content: string;
   isHtml?: boolean;
 }
 
 export const INITIAL_TERMINAL_LINES: TerminalOutputLine[] = [
   {
-    id: 'init-1',
-    type: 'info',
-    content: 'FSD Terminal Shell v3.1.0 [x86_64-apple-darwin]',
+    id: "init-1",
+    type: "info",
+    content: "FSD Terminal Shell v3.1.0 [x86_64-apple-darwin]",
   },
   {
-    id: 'init-2',
-    type: 'info',
-    content: "Type 'help', 'resume', 'skills', 'projects', 'contact', or 'clear'.",
+    id: "init-2",
+    type: "info",
+    content:
+      "Type 'help', 'resume', 'skills', 'projects', 'contact', or 'clear'.",
   },
   {
-    id: 'init-3',
-    type: 'success',
-    content: '> Loaded profile: Vaibhav Jagtap // Full Stack Developer / Software Engineer',
+    id: "init-3",
+    type: "success",
+    content:
+      "> Loaded profile: Vaibhav Jagtap // Full Stack Developer / Software Engineer",
   },
 ];
 
 export function executeTerminalCommand(
   rawInput: string,
-  onNavigate?: (path: string) => void
+  onNavigate?: (path: string) => void,
 ): TerminalOutputLine[] {
   const trimmed = rawInput.trim();
   if (!trimmed) return [];
@@ -38,11 +40,11 @@ export function executeTerminalCommand(
   const cmd = command.toLowerCase();
 
   switch (cmd) {
-    case 'help':
+    case "help":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
+          type: "output",
           content: `Available commands:
 • resume   : View education, verified production background & stats
 • skills   : Summary of core languages, frameworks & platforms
@@ -54,11 +56,11 @@ export function executeTerminalCommand(
         },
       ];
 
-    case 'resume':
+    case "resume":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'success',
+          type: "success",
           content: `VAIBHAV JAGTAP • Full Stack Developer & Software Engineer
 Production Experience: 2 Yrs 7 Mos (2023 - Present)
 Education: B.S. in Information Technology, University of Mumbai (First Class Honors)
@@ -69,11 +71,11 @@ Track Record:
         },
       ];
 
-    case 'skills':
+    case "skills":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
+          type: "output",
           content: `CORE COMPETENCY MATRIX:
 Languages: JavaScript (ES6+), TypeScript, Python, HTML5, CSS3
 Frontend:  React, Next.js (App Router, SSR), Angular 17+, Tailwind CSS, Recharts
@@ -84,11 +86,11 @@ Tooling:   Git/GitHub, Docker, Screaming Frog, Google Search Console, Nx Monorep
         },
       ];
 
-    case 'projects':
+    case "projects":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
+          type: "output",
           content: `PRODUCTION CASE STUDIES:
 1. Unlok: Symbol Search & Quadrant Intelligence (React, Recharts, REST CRUD, +30% usability)
 2. Systemstar: Vendor Enterprise Portal & Multi-Gateway Billing (Next.js, NMI, Auth.net, PayPal)
@@ -97,11 +99,11 @@ Tooling:   Git/GitHub, Docker, Screaming Frog, Google Search Console, Nx Monorep
         },
       ];
 
-    case 'contact':
+    case "contact":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
+          type: "output",
           content: `DIRECT ENDPOINTS:
 Email:    vaibhav.jagtap.dev@outlook.com
 Phone:    +91 9699666915
@@ -111,50 +113,50 @@ LinkedIn: https://linkedin.com/in/vaibhav-jagtap-648a02244/`,
         },
       ];
 
-    case 'whoami':
+    case "whoami":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
-          content: 'guest@obsidian-runtime (read-only guest session with TLS 1.3 verified)',
+          type: "output",
+          content: "guest (read-only guest session with TLS 1.3 verified)",
         },
       ];
 
-    case 'date':
+    case "date":
       return [
         {
           id: crypto.randomUUID(),
-          type: 'output',
-          content: new Date().toISOString() + ' (UTC)',
+          type: "output",
+          content: new Date().toISOString() + " (UTC)",
         },
       ];
 
-    case 'goto':
+    case "goto":
       const target = args[0]?.toLowerCase();
       if (!target) {
         return [
           {
             id: crypto.randomUUID(),
-            type: 'error',
-            content: 'Usage: goto <overview | projects | experience | contact>',
+            type: "error",
+            content: "Usage: goto <overview | projects | experience | contact>",
           },
         ];
       }
       const validTargets: Record<string, string> = {
-        overview: 'overview',
-        projects: 'projects-and-systems',
-        'projects-and-systems': 'projects-and-systems',
-        experience: 'experience-and-stack',
-        'experience-and-stack': 'experience-and-stack',
-        contact: 'contact-and-inquiries',
-        'contact-and-inquiries': 'contact-and-inquiries',
+        overview: "overview",
+        projects: "projects-and-systems",
+        "projects-and-systems": "projects-and-systems",
+        experience: "experience-and-stack",
+        "experience-and-stack": "experience-and-stack",
+        contact: "contact-and-inquiries",
+        "contact-and-inquiries": "contact-and-inquiries",
       };
       if (validTargets[target]) {
         onNavigate?.(validTargets[target]);
         return [
           {
             id: crypto.randomUUID(),
-            type: 'success',
+            type: "success",
             content: `Navigating to ${validTargets[target]}...`,
           },
         ];
@@ -162,7 +164,7 @@ LinkedIn: https://linkedin.com/in/vaibhav-jagtap-648a02244/`,
       return [
         {
           id: crypto.randomUUID(),
-          type: 'error',
+          type: "error",
           content: `Unknown target: ${target}. Options: overview, projects, experience, contact`,
         },
       ];
@@ -171,7 +173,7 @@ LinkedIn: https://linkedin.com/in/vaibhav-jagtap-648a02244/`,
       return [
         {
           id: crypto.randomUUID(),
-          type: 'error',
+          type: "error",
           content: `Command not recognized: "${cmd}". Type "help" for a list of valid commands.`,
         },
       ];
